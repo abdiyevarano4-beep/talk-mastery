@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TalkMastery 🌐 | Mission English - Speak, Listen, Improve</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F0F7F2;
+            color: #1E2A2E;
+            scroll-behavior: smooth;
+        }
+        :root {
+            --primary: #1E6F5C;
+            --primary-dark: #155a4a;
+            --secondary: #F4A261;
+            --secondary-dark: #e76f51;
+            --bg-light: #F9F7F3;
+            --accent-mint: #C9E4DE;
+            --white: #FFFFFF;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1E6F5C 0%, #2A9D8F 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #1E2A2E;
+        }
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: #1E2A2E;
+            font-weight: 700;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-primary:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            color: white;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+            padding: 0.6rem 1.3rem;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .mission-card {
+            background: var(--white);
+            border-radius: 28px;
+            padding: 1.5rem;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            border: 1px solid #E9ECEB;
+            cursor: pointer;
+        }
+        .mission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+            border-color: var(--accent-mint);
+        }
+        .mission-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .mission-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--primary); }
+        .task-list { list-style: none; margin: 1rem 0; }
+        .task-list li { padding: 0.3rem 0; display: flex; align-items: center; gap: 8px; }
+        .task-list li::before { content: "✓"; color: var(--secondary); font-weight: bold; }
+        .mission-detail { background: var(--white); border-radius: 32px; padding: 2rem; margin-top: 2rem; }
+        .back-btn {
+            background: #EFF6FF;
+            border: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        .video-wrapper {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: 24px;
+            overflow: hidden;
+            background: #1a1a2e;
+        }
+        .video-wrapper video {
+            width: 100%;
+            border-radius: 24px;
+            display: block;
+        }
+        .video-error {
+            background: #FEE2E2;
+            color: #991B1B;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 24px;
+            font-size: 0.9rem;
+        }
+        .file-path-hint {
+            background: #FEF3C7;
+            padding: 0.8rem;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            color: #92400E;
+            font-family: monospace;
+        }
+        .card-block {
+            background: #FEFEFE;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #E2E8F0;
+        }
+        .question-item {
+            background: #F9F9F6;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.6rem;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #F0F2EF;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+        }
+        .answers-feedback {
+            background: #EFF7F4;
+            border-radius: 20px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: none;
+        }
+        .recording-area {
+            background: #F1F5F9;
+            border-radius: 24px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+        }
+        .self-eval {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .progress-feedback {
+            background: #E6F4EA;
+            border-radius: 20px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--secondary);
+        }
+        .vocab-link {
+            background: #FEF9E3;
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .nav-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+        }
+        .nav-link:hover { background: var(--accent-mint); }
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.6rem; }
+            .container { padding: 1rem; }
+        }
+        .instructions-banner {
+            background: #DBEAFE;
+            border-left: 5px solid #2563EB;
+            padding: 1rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HOME PAGE -->
+<section id="home">
+    <div class="container" style="text-align: center; padding: 3rem 1.5rem;">
+        <span style="font-size: 4rem;">🌐</span>
+        <h1>Mission English:<br>Speak, Listen, Improve</h1>
+        <p style="font-size: 1.2rem; max-width: 700px; margin: 1rem auto; color: #4A5B5E;">A platform designed by a student to help learners improve their English speaking skills through real-life missions and interactive practice.</p>
+        <a href="#missions" class="btn-primary" style="margin-top: 1rem; display: inline-block;">👉 Start Your Mission</a>
+    </div>
+</section>
+
+<!-- Navigation -->
+<div class="container">
+    <div class="nav-links">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#solution" class="nav-link">Solution</a>
+        <a href="#missions" class="nav-link">Missions</a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <div style="display: flex; flex-wrap: wrap; gap: 3rem; align-items: center; background: var(--accent-mint); border-radius: 32px; padding: 2rem;">
+            <div style="flex: 1.5;">
+                <h2>Why This Project?</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 1rem;">Many students understand English but struggle to speak. They are often afraid of making mistakes and do not have enough opportunities to practice in real-life situations.</p>
+                <p style="font-size: 1.1rem;">This project was created to solve this problem by providing a safe, interactive, and engaging environment where students can practice speaking without fear.</p>
+            </div>
+            <div style="flex: 0.8; text-align: center; font-size: 5rem;">🗣️❓</div>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+    <div class="container">
+        <div style="background: white; border-radius: 32px; padding: 2rem; text-align: center;">
+            <h2>Our Solution</h2>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Mission English transforms speaking practice into a game. Students complete real-life missions, listen to examples, and practice speaking in a structured but flexible way. The platform focuses on communication, not perfection.</p>
+            <div style="display: flex; gap: 2rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
+                <span style="background: var(--accent-mint); padding: 0.8rem 1.5rem; border-radius: 60px;">🎮 Game</span>
+                <span style="background: var(--accent-mint); padding: 0.8rem 1.5rem; border-radius: 60px;">🎧 Listen</span>
+                <span style="background: var(--accent-mint); padding: 0.8rem 1.5rem; border-radius: 60px;">🗣️ Speak</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MISSIONS PAGE -->
+<section id="missions">
+    <div class="container">
+        <h2 style="text-align: center;">🎯 Choose Your Mission</h2>
+        <p style="text-align: center; color: #4A5B5E;">Complete real-life challenges and build your speaking confidence</p>
+        
+        <!-- Instructions for video files -->
+        <div class="instructions-banner">
+            <strong>
+        
+        <div class="mission-grid" id="missionsGrid"></div>
+    </div>
+</section>
+
+<!-- Mission Detail Container -->
+<div id="missionDetailContainer" style="display: none;"></div>
+
+<footer>
+    <p>TalkMastery 🌐 — Mission English · Student project · Speak, Listen, Improve</p>
+</footer>
+
+<script>
+    // Complete mission data with LOCAL video file paths for Mac
+    const missions = {
+        restaurant: {
+            id: "restaurant", 
+            title: "🍽️ Restaurant Challenge", 
+            icon: "🍽️",
+            tasks: ["Order a meal", "Ask about ingredients", "Make a complaint"],
+            videoPath: "video 2.mp4",
+            videoFullPath: "/Users/username/Downloads/video 2.mp4",
+            videoHint: "~/Downloads/video 2.mp4",
+            exerciseType: "mcq",
+            questions: [
+                { text: "The waiter _____ the fish.", options: ["A) ordered", "B) recommended", "C) booked", "D) ate out"], correct: "B" },
+                { text: "I had soup as a starter and a steak as a _____.", options: ["A) dessert", "B) beverage", "C) napkin", "D) main course"], correct: "D" },
+                { text: "The restaurant will be busy tonight, so I think we should _____.", options: ["A) book a table", "B) order", "C) eat out", "D) recommend"], correct: "A" },
+                { text: "The waiter repeated our _____ to make sure it was correct.", options: ["A) bill", "B) tip", "C) waitress", "D) order"], correct: "D" },
+                { text: "Sam ordered the steak with a _____ of potatoes.", options: ["A) starter", "B) napkin", "C) side dish", "D) dessert"], correct: "C" },
+                { text: "Our _____ was very helpful, so we left her a large tip.", options: ["A) customer", "B) waitress", "C) cutlery", "D) waiter"], correct: "B" },
+                { text: "I was unable to read the _____ because it was written in Italian.", options: ["A) napkin", "B) special", "C) starter", "D) menu"], correct: "D" },
+                { text: "When I finished eating, I cleaned my mouth with my _____.", options: ["A) cutlery", "B) starter", "C) napkin", "D) side dish"], correct: "C" },
+                { text: "When we finished eating, I asked the waiter for the _____.", options: ["A) set menu", "B) menu", "C) bill", "D) tip"], correct: "C" },
+                { text: "Are you ready to _____?", options: ["A) order", "B) recommend", "C) book", "D) eat out"], correct: "A" }
+            ],
+            vocabUrl: "https://quizlet.com/es/929253687/at-the-restaurant-a1-english-vocabulary-flash-cards/",
+            speakingQuestions: ["What would you like to order?", "What do you recommend?", "How will you pay?"],
+            selfEvalItems: ["I used new vocabulary", "I spoke clearly", "I felt confident"]
+        },
+        travel: {
+            id: "travel", title: "✈️ Travel Challenge", icon: "✈️", 
+            tasks: ["Ask for directions", "Solve lost luggage", "Talk to airport staff"],
+            videoPath: "video 3.mp4",
+            videoFullPath: "/Users/username/Downloads/video 3.mp4",
+            videoHint: "~/Downloads/video 3.mp4",
+            exerciseType: "fill",
+            fillText: `Day 1: Arriving at the airport was a little __________. I was __________ from my flight. The staff were very __________.\n\nDay 2: I __________ looking at shops and tried famous __________.\n\nDay 3: The bar was too __________, music was __________, night was a complete __________ of time.\n\nDay 4: We went on a __________ trip and watched a __________ sunset.`,
+            fillBank: ["stressful", "tired", "friendly", "enjoyed", "street food", "expensive", "awful", "waste", "fishing", "beautiful"],
+            fillAnswers: ["stressful","tired","friendly","enjoyed","street food","expensive","awful","waste","fishing","beautiful"],
+            vocabUrl: "https://quizlet.com/es/1008609335/travel-b21-english-vocabulary-flash-cards/",
+            speakingQuestions: ["Where did you go?", "What did you enjoy?", "What didn't you like?"],
+            selfEvalItems: ["I spoke for 1 minute", "I used new vocabulary", "I spoke clearly", "I felt confident"]
+        },
+        interview: {
+            id: "interview", title: "💼 Job Interview", icon: "💼", 
+            tasks: ["Introduce yourself", "Talk about skills", "Answer questions"],
+            videoPath: "video 4.mp4",
+            videoFullPath: "/Users/username/Downloads/video 4.mp4",
+            videoHint: "~/Downloads/video 4.mp4",
+            exerciseType: "tf",
+            tfStatements: [
+                "Mary has experience working in a kitchen.", "Mary wants to learn and work hard.", "Mary is disorganized.",
+                "Mary got a certificate for being late.", "Mary is taking an English class.", "Mary wants to work during the day.",
+                "Mary can work night shifts.", "The training is long.", "Mary asks questions.", "Mary gets the job immediately."
+            ],
+            tfAnswers: [false, true, false, false, true, true, false, false, true, false],
+            vocabUrl: "#",
+            speakingQuestions: ["Tell me about yourself", "Why do you want this job?", "What are your strengths?", "What time can you work?"],
+            selfEvalItems: ["I answered clearly", "I used full sentences", "I sounded confident"]
+        },
+        classroom: {
+            id: "classroom", title: "🏫 Classroom Discussion", icon: "🏫", 
+            tasks: ["Express opinion", "Ask questions", "Respond to classmates"],
+            videoPath: "video 5.mp4",
+            videoFullPath: "/Users/username/Downloads/video 5.mp4",
+            videoHint: "~/Downloads/video 5.mp4",
+            exerciseType: "sorting",
+            speakingQuestions: ["What are similarities between Earth and Mars?", "What are differences?", "Can humans live on Mars?", "Which planet do you prefer?"],
+            selfEvalItems: ["I gave my opinion", "I used examples", "I spoke clearly"]
+        },
+        shopping: {
+            id: "shopping", title: "🛍️ Shopping Challenge", icon: "🛍️", 
+            tasks: ["Ask for price", "Request different size", "Return an item"],
+            videoPath: "video 6.mp4",
+            videoFullPath: "/Users/username/Downloads/video 6.mp4",
+            videoHint: "~/Downloads/video 6.mp4",
+            exerciseType: "qa",
+            speakingQuestions: ["What clothes do you buy?", "Online or store? Why?", "How do you choose size?", "What if it doesn't fit?", "Do discounts matter?"],
+            selfEvalItems: ["I answered clearly", "I used vocabulary", "I spoke confidently"]
+        },
+        doctor: {
+            id: "doctor", title: "🩺 At The Doctor", icon: "🩺", 
+            tasks: ["Describe symptoms", "Answer questions", "Understand advice"],
+            videoPath: "video 7.mp4",
+            videoFullPath: "/Users/username/Downloads/video 7.mp4",
+            videoHint: "~/Downloads/video 7.mp4",
+            exerciseType: "mcq",
+            questions: [
+                { text: "Why does Mr. McKay visit the doctor?", options: ["A) headache", "B) fever and stomach pain", "C) cold", "D) injury"], correct: "B" },
+                { text: "What is his temperature?", options: ["A) 98", "B) 100", "C) 104", "D) 102"], correct: "C" },
+                { text: "How does he feel?", options: ["A) energetic", "B) dizzy and nauseous", "C) happy", "D) hungry"], correct: "B" },
+                { text: "What happened?", options: ["A) exercise", "B) sleep", "C) vomited", "D) ate"], correct: "C" },
+                { text: "Medicine before?", options: ["A) yes", "B) no", "C) once", "D) sometimes"], correct: "B" },
+                { text: "What problem does he have?", options: ["A) cold", "B) flu", "C) food poisoning", "D) allergy"], correct: "C" },
+                { text: "Medicine frequency?", options: ["A) hourly", "B) every 6 hours", "C) daily", "D) weekly"], correct: "B" },
+                { text: "Recovery time?", options: ["A) week", "B) 2 days", "C) 24 hours", "D) immediately"], correct: "C" }
+            ],
+            vocabUrl: "#",
+            speakingQuestions: ["What symptoms do you have?", "When did it start?", "Did you take medicine?", "What advice did the doctor give?"],
+            selfEvalItems: ["I described symptoms", "I used medical words", "I spoke clearly"]
+        }
+    };
+
+    let currentMissionId = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recordedBlob = null;
+
+    function renderMissionCards() {
+        const grid = document.getElementById("missionsGrid");
+        grid.innerHTML = "";
+        for (let key in missions) {
+            const m = missions[key];
+            const card = document.createElement("div");
+            card.className = "mission-card";
+            card.onclick = () => openMission(key);
+            card.innerHTML = `
+                <div class="mission-icon">${m.icon}</div>
+                <div class="mission-title">${m.title}</div>
+                <ul class="task-list">${m.tasks.map(t => `<li>${t}</li>`).join('')}</ul>
+                <div style="background:#C9E4DE; padding:0.3rem 0.8rem; border-radius:50px; display:inline-block;">Start Mission →</div>
+            `;
+            grid.appendChild(card);
+        }
+    }
+
+    function openMission(missionId) {
+        currentMissionId = missionId;
+        document.getElementById("missions").style.display = "none";
+        document.getElementById("missionDetailContainer").style.display = "block";
+        renderMissionDetail(missionId);
+    }
+
+    function getVideoElementWithPath(m) {
+        // Try multiple possible locations
+        return `
+            <video controls width="100%" onerror="this.parentElement.innerHTML=this.parentElement.innerHTML + '<div class=\\'video-error\\'>⚠️ Video not found!<br><strong>Expected location:</strong> ${m.videoHint}<br><br>📁 ${m.videoFullPath}<br><br>💡 Tip: Copy the video file to the same folder as this HTML file or use the full path above.</div>'">
+                <source src="${m.videoPath}" type="video/mp4">
+                <source src="${m.videoFullPath}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="file-path-hint">
+                📁 Video file should be at: <strong>${m.videoHint}</strong><br>
+                Or in the same folder as this HTML file named: <strong>${m.videoPath}</strong>
+            </div>
+        `;
+    }
+
+    function renderMissionDetail(missionId) {
+        const m = missions[missionId];
+        const container = document.getElementById("missionDetailContainer");
+        
+        let exerciseHtml = "";
+        if (m.exerciseType === "mcq") {
+            exerciseHtml = `<div id="mcqArea">${m.questions.map((q, idx) => `
+                <div class="question-item">
+                    <div class="question-text">${idx+1}. ${q.text}</div>
+                    <div class="options">${q.options.map(opt => `<div class="option"><input type="radio" name="q${idx}" value="${opt[0]}"> ${opt}</div>`).join('')}</div>
+                </div>`).join('')}
+                <button id="finishBtn" class="btn-primary">🔘 Finish & Check Answers</button>
+                <div id="answersFeedback" class="answers-feedback"></div>
+            </div>`;
+        } else if (m.exerciseType === "fill") {
+            exerciseHtml = `<div><strong>Word Bank:</strong> ${m.fillBank.join(", ")}</div>
+                <div style="background:#F8FAFC; padding:1rem; border-radius:16px; margin:1rem 0;">${m.fillText.replace(/\n/g,'<br>')}</div>
+                <input type="text" id="fillInput" placeholder="Enter answers in order (comma separated)" style="width:100%; padding:10px; border-radius:60px; margin:1rem 0;">
+                <button id="checkFillBtn" class="btn-primary">Check Answers</button>
+                <div id="fillFeedback" class="answers-feedback"></div>`;
+        } else if (m.exerciseType === "tf") {
+            exerciseHtml = `<div>${m.tfStatements.map((stmt, idx) => `
+                <p><strong>${idx+1}. ${stmt}</strong> 
+                <label><input type="radio" name="tf${idx}" value="true"> True</label> 
+                <label><input type="radio" name="tf${idx}" value="false"> False</label></p>`).join('')}
+                <button id="checkTfBtn" class="btn-primary">Finish & Check</button>
+                <div id="tfFeedback" class="answers-feedback"></div>`;
+        } else {
+            exerciseHtml = `<div class="card-block"><p>Watch the video and prepare for discussion.</p>
+                <button id="completePrepBtn" class="btn-primary">Mark as Complete</button>
+                <div id="prepFeedback" class="answers-feedback"></div></div>`;
+        }
+
+        container.innerHTML = `
+            <div class="container">
+                <button class="back-btn" id="backToMissionsBtn">← Back to Missions</button>
+                <div class="mission-detail">
+                    <h2>${m.title}</h2>
+                    <div class="card-block">
+                        <h3>🎧 Step 1: Watch</h3>
+                        <div class="video-wrapper">
+                            ${getVideoElementWithPath(m)}
+                        </div>
+                    </div>
+                    <div class="card-block">
+                        <h3>🧠 Step 2: Exercise</h3>
+                        ${exerciseHtml}
+                    </div>
+                    <div class="card-block">
+                        <h3>📚 Vocabulary</h3>
+                        <a href="${m.vocabUrl}" target="_blank" class="vocab-link">📖 Review Key Vocabulary →</a>
+                    </div>
+                    <div class="card-block">
+                        <h3>🎤 Step 3: Speak</h3>
+                        <p>Answer these questions out loud:</p>
+                        <ul style="margin: 1rem 0 1rem 1.5rem;">${m.speakingQuestions.map(q => `<li>${q}</li>`).join('')}</ul>
+                        <div class="recording-area">
+                            <strong>🎙️ Record & Listen</strong>
+                            <div style="display:flex; gap:10px; flex-wrap:wrap; margin:10px 0;">
+                                <button id="startRecordBtn" class="btn-primary">Start Recording</button>
+                                <button id="stopRecordBtn" class="btn-primary" disabled>Stop</button>
+                                <button id="playRecordBtn" class="btn-primary" disabled>Playback</button>
+                                <button id="reRecordBtn" class="btn-primary">Re-record</button>
+                            </div>
+                            <audio id="audioPlayback" controls style="width:100%; display:none;"></audio>
+                        </div>
+                        <div>
+                            <strong>✅ Self-Evaluation</strong>
+                            <div class="self-eval" id="selfEvalDiv">
+                                ${m.selfEvalItems.map(item => `<label><input type="checkbox" class="selfCheck"> ${item}</label>`).join('')}
+                            </div>
+                            <button id="submitSelfBtn" class="btn-primary">Submit Reflection</button>
+                        </div>
+                        <div id="progressFeedback" class="progress-feedback">✨ Complete the tasks to see your progress!</div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        attachEvents(missionId);
+        setupRecording();
+    }
+
+    function attachEvents(missionId) {
+        const m = missions[missionId];
+        document.getElementById("backToMissionsBtn").onclick = () => {
+            document.getElementById("missions").style.display = "block";
+            document.getElementById("missionDetailContainer").style.display = "none";
+            if (mediaRecorder && mediaRecorder.stream) {
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            }
+        };
+        
+        if (m.exerciseType === "mcq" && document.getElementById("finishBtn")) {
+            document.getElementById("finishBtn").onclick = () => {
+                let correct = 0;
+                m.questions.forEach((q, idx) => {
+                    let selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                    if (selected && selected.value === q.correct) correct++;
+                });
+                let msg = `Score: ${correct}/${m.questions.length}. `;
+                if (correct >= 8) msg += "Great effort! You are becoming more confident!";
+                else if (correct >= 5) msg += "Good job! Try to use more vocabulary next time.";
+                else msg += "Keep practicing — you are improving.";
+                const fb = document.getElementById("answersFeedback");
+                fb.innerHTML = msg + `<br>✅ Answers: ${m.questions.map(q=>q.correct).join(', ')}`;
+                fb.style.display = "block";
+            };
+        }
+        
+        if (m.exerciseType === "fill" && document.getElementById("checkFillBtn")) {
+            document.getElementById("checkFillBtn").onclick = () => {
+                let input = document.getElementById("fillInput").value.split(',').map(s=>s.trim().toLowerCase());
+                let correct = 0;
+                m.fillAnswers.forEach((ans,i) => { if(input[i] === ans.toLowerCase()) correct++; });
+                let msg = `Matched: ${correct}/${m.fillAnswers.length}. `;
+                if(correct >= 8) msg += "Great effort! You are becoming more confident!";
+                else if(correct >= 5) msg += "Good job! Try again!";
+                else msg += "Keep practicing!";
+                const fb = document.getElementById("fillFeedback");
+                fb.innerHTML = msg + "<br>✔ Answers: " + m.fillAnswers.join(", ");
+                fb.style.display = "block";
+            };
+        }
+        
+        if (m.exerciseType === "tf" && document.getElementById("checkTfBtn")) {
+            document.getElementById("checkTfBtn").onclick = () => {
+                let correct = 0;
+                m.tfAnswers.forEach((ans, idx) => {
+                    let selected = document.querySelector(`input[name="tf${idx}"]:checked`);
+                    if (selected && ((selected.value === "true" && ans) || (selected.value === "false" && !ans))) correct++;
+                });
+                let msg = `Score: ${correct}/${m.tfAnswers.length}. `;
+                if(correct >= 8) msg += "Great effort! You are becoming more confident!";
+                else if(correct >= 5) msg += "Good job! Keep practicing!";
+                else msg += "Keep practicing — you are improving!";
+                const fb = document.getElementById("tfFeedback");
+                fb.innerHTML = msg + "<br>Answers: " + m.tfAnswers.map(v=>v?"True":"False").join(", ");
+                fb.style.display = "block";
+            };
+        }
+        
+        document.getElementById("submitSelfBtn").onclick = () => {
+            let allChecked = [...document.querySelectorAll(".selfCheck")].every(cb => cb.checked);
+            if (!allChecked) { alert("Please check all self-evaluation boxes."); return; }
+            if (!recordedBlob) { alert("Please record your voice first (Start Recording → Stop)."); return; }
+            document.getElementById("progressFeedback").innerHTML = "🎉 Amazing! You're building real confidence! Keep practicing other missions!";
+        };
+    }
+    
+    function setupRecording() {
+        const startBtn = document.getElementById("startRecordBtn");
+        const stopBtn = document.getElementById("stopRecordBtn");
+        const playBtn = document.getElementById("playRecordBtn");
+        const reRecordBtn = document.getElementById("reRecordBtn");
+        const audioPlayer = document.getElementById("audioPlayback");
+        
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+            if (mediaRecorder) {
+                mediaRecorder.stream?.getTracks().forEach(track => track.stop());
+            }
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+            mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+            mediaRecorder.onstop = () => {
+                recordedBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                const url = URL.createObjectURL(recordedBlob);
+                audioPlayer.src = url;
+                audioPlayer.style.display = "block";
+                playBtn.disabled = false;
+            };
+            startBtn.onclick = () => { audioChunks = []; mediaRecorder.start(); startBtn.disabled = true; stopBtn.disabled = false; };
+            stopBtn.onclick = () => { mediaRecorder.stop(); startBtn.disabled = false; stopBtn.disabled = true; };
+            playBtn.onclick = () => audioPlayer.play();
+            reRecordBtn.onclick = () => { recordedBlob = null; audioPlayer.style.display = "none"; playBtn.disabled = true; };
+        }).catch(() => alert("Please allow microphone access for recording."));
+    }
+    
+    renderMissionCards();
+</script>
+</body>
+</html>
+```
